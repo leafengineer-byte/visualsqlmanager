@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>View Data</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #0078d7;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>View Table Data</h2>
+    <form method="POST">
+      <label>Table Name:</label><br>
+      <input type="text" name="table" placeholder="e.g. students" required><br><br>
+      <button type="submit">Show Data</button>
+    </form>
+
+    {% if data %}
+    <table>
+      <tr>
+        {% for col in range(data[0]|length) %}
+        <th>Column {{ col + 1 }}</th>
+        {% endfor %}
+      </tr>
+      {% for row in data %}
+      <tr>
+        {% for item in row %}
+        <td>{{ item }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+    
+    <br>
+    <a href="/">⬅ Back to Home</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Delete Data</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>🗑 Delete Data</h2>
+    <form method="POST">
+      <label>Table Name:</label><br>
+      <input type="text" name="table" placeholder="e.g. students" required><br><br>
+      
+      <label>Condition:</label><br>
+      <input type="text" name="condition" placeholder="e.g. id=1" required><br><br>
+      
+      <button type="submit">Delete</button>
+    </form>
+    <br>
+    <a href="/">⬅ Back to Home</a>
+  </div>
+</body>
+</html>

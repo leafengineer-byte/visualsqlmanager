@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Table</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Create Table</h2>
+
+    <!-- Table Creation Form -->
+    <form method="POST" action="/create">
+      <label>Table Name:</label><br>
+      <input type="text" name="table_name" placeholder="e.g. students" required><br><br>
+
+      <label>Columns (define structure):</label><br>
+      <input type="text" name="columns" placeholder="e.g. id INT PRIMARY KEY, name VARCHAR(50), age INT" required><br><br>
+
+      <button type="submit">Create Table</button>
+    </form>
+
+    {% if msg %}
+      <div class="msg {% if 'Error' in msg %}error{% else %}success{% endif %}">
+        {{ msg }}
+      </div>
+    {% endif %}
+
+    <br>
+    <a href="/">⬅ Back to Home</a>
+  </div>
+</body>
+</html>

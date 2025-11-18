@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SQL Manager</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>SQL Database Manager</h1>
+    <p>Manage your database visually with these operations</p>
+    <div class="buttons">
+      <a href="{{ url_for('create') }}">Create Table</a>
+      <a href="{{ url_for('insert') }}">Insert Data</a>
+      <a href="{{ url_for('update') }}">Update Data</a>
+      <a href="{{ url_for('delete') }}">Delete Data</a>
+      <a href="{{ url_for('select') }}">View Data</a>
+    </div>
+  </div>
+</body>
+</html>
